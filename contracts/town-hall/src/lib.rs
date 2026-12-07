@@ -167,8 +167,8 @@ impl TownHall {
         env.storage().temporary().set(&pick_key, &politician);
         env.storage().temporary().extend_ttl(&pick_key, ttl, ttl);
 
-        // A receipt the indexer uses to tell front-door donations from coins
-        // left on the steps (direct `W` payments that bypassed this function).
+        // A receipt the indexer uses to tell donations from uncounted payments
+        // (direct `W` payments that bypassed this function).
         env.events().publish(
             (symbol_short!("donate"), cycle, citizen),
             (politician, ministry, amount),

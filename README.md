@@ -132,7 +132,7 @@ flowchart LR
 | Rules checked | ✅ Daily budget, one pick per ministry | ❌ None |
 | Testnet XLM arrives in the chest | ✅ | ✅ |
 | Number recorded by Stellar | ✅ | ✅ |
-| Counts toward the election | ✅ | ❌ "Coins left on the steps" |
+| Counts toward the election | ✅ | ❌ Not counted |
 
 Same contract. Same balance. Same number in the event. But only one of them is a donation.
 
@@ -158,7 +158,7 @@ pub fn donate(env: Env, citizen: Address, to: MuxedAddress, amount: i128) -> Res
     token::TokenClient::new(&env, &cfg.token).transfer(&citizen, &to, &amount);
 
     // A receipt, so anyone reading events can tell a counted donation
-    // from coins left on the steps.
+    // from a payment sent straight to the W address.
     env.events().publish((symbol_short!("donate"), cycle, citizen), (politician, ministry, amount));
     Ok(())
 }
@@ -180,7 +180,7 @@ That last one is a joke with a point. **The contract holds the testnet XLM and k
 A Cloudflare Worker with a D1 database (`worker/`). It's the town's bookkeeper:
 
 - 🔎 **Reads the chain** once a minute: token transfers into the Town Hall, and `donate` receipts.
-- 🧮 **Matches them up.** A transfer with a receipt is a donation. A transfer with a number but no receipt is "coins on the steps". A transfer with no number is just a plain payment.
+- 🧮 **Matches them up.** A transfer with a receipt is a donation. A transfer with a number but no receipt is an uncounted payment: in the treasury, not in the race. A transfer with no number is just a plain payment.
 - 🏁 **Closes each day and each week**, names the winners, and pays candidates on Friday.
 - ✍️ **Writes tomorrow's policies** with Claude and has PixelLab draw them, a day ahead.
 - ⛽ **Pays everyone's network fees** and hands out the daily 10 testnet XLM.

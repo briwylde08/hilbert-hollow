@@ -13,7 +13,7 @@ UPDATE seats SET first_ledger = COALESCE(
 
 -- Gifts that count: every donate receipt, except a candidate's gift to their own seat, and except a gift sent to a
 -- seat's number before its holder claimed it. The contract accepts both (it cannot tell); the register declines to
--- count them, like coins on the steps.
+-- count them, like any other uncounted payment.
 DROP VIEW IF EXISTS counted_donations;
 CREATE VIEW counted_donations AS
   SELECT d.* FROM donate_events d

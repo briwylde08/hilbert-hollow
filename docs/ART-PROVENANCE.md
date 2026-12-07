@@ -279,7 +279,7 @@ Three 32x32 candidates (create_map_object, basic, view side, low detail, 1 gener
 
 Plot redesign total: 16 generations (3 houses + 2 retakes, 2 stand-ins, 3 tilesets incl. 1 retake, 4 accents), against the ~28 estimated.
 
-**Coins on the steps** (2026-11-06): `app/public/art/square/coins.png`, create_map_object 32x32 high top-down, 1 generation, 5123a99c-78b9-4d5f-b35e-49131bc00502, "a small heap of gold coins spilled on grey stone, a few coins scattered loose around the pile, seen from high above, simple and readable at tiny size, warm cozy farm-game pixel art".
+**Coin pile** (2026-11-06; retired 2026-11-13 with the coin pile by the Town Hall door, not shipped): `coins.png`, create_map_object 32x32 high top-down, 1 generation, 5123a99c-78b9-4d5f-b35e-49131bc00502, "a small heap of gold coins spilled on grey stone, a few coins scattered loose around the pile, seen from high above, simple and readable at tiny size, warm cozy farm-game pixel art".
 
 ## The Friday general election — 2026-11-09
 
