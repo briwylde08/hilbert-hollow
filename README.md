@@ -70,7 +70,7 @@ Every ministry has one empty lectern. Take it and you're a candidate for the wee
 | 📋 **The notice board** (the square) | Standings, results, the general election | Counted by the register |
 | 🐸 **Office of Political Ambition** (Town Hall) | Where you learn about running for office | A frog in a bowler hat |
 
-New in town? Midge, Edmund, Mateo and Tansy narrate a six-page tutorial with videos, and Mateo will walk you around on a tour.
+New in town? Midge, Edmund, Mateo and Tansy narrate a six-page tutorial, and Mateo will walk you around on a tour.
 
 ---
 
