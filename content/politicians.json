@@ -1,0 +1,409 @@
+{
+  "_note": "Hilbert Hollow cast and lore, settled 2026-11-04. Only `id` and `ministry` matter to the chain and the indexer; everything else is presentation and can change without touching gameplay. Field meanings in content/README.md. `item` is the placeholder prize sprite for today's pitch until the per-policy prize generator exists; `categories` is what that generator will draw from.",
+  "town": {
+    "name": "Hilbert Hollow",
+    "motto": "Per Cucurbitas ad Astra",
+    "founder": "Hilbert",
+    "founderStory": "Hilbert Hollow was founded by Hilbert, who died during a pumpkin catapult competition.",
+    "memorial": {
+      "title": "Founder's Memorial",
+      "plaque": ["In memory of Hilbert.", "May we continue to aim higher."],
+      "statue": "Hilbert Hollow's founding father, Hilbert, tragically died in a pumpkin catapult competition. We remember and honor him with this statue."
+    },
+    "crest": "A municipal coat of arms: crossed catapults and a pumpkin, with the motto beneath.",
+    "tone": "Parks and Recreation meets The Muppets, with a little Succession. The town takes itself extraordinarily seriously despite having no reason to. The politicians are sincere; they are not trying to be funny."
+  },
+  "ministries": [
+    {
+      "index": 0,
+      "name": "Ministry of Outdoor Things",
+      "short": "Outdoor Things",
+      "color": "#5b8c3a",
+      "ink": "#f1e6c8",
+      "governs": "animals, plants, agriculture, nature, gardens, wildlife, and other things found outdoors",
+      "philosophies": ["Nature should be free.", "Nature should be orderly.", "Nature should be harnessed for GDP."]
+    },
+    {
+      "index": 1,
+      "name": "Ministry of Dubious Improvements",
+      "short": "Dubious Improvements",
+      "color": "#9c4a2f",
+      "ink": "#f1e6c8",
+      "governs": "buildings, infrastructure, engineering, civic beautification, public works, and construction",
+      "philosophies": ["Technological progress.", "Decorative beauty and extravagance.", "Regulations and structural safety."]
+    },
+    {
+      "index": 2,
+      "name": "Ministry of Nonsense",
+      "short": "Nonsense",
+      "color": "#7b4fa3",
+      "ink": "#f1e6c8",
+      "governs": "miscellaneous objects, strange possessions, novelty items, bizarre artifacts, and things with no obvious civic purpose",
+      "philosophies": ["Collecting decorative nonsense.", "Excessive size, horsepower, and spectacle.", "Scientific investigation of unexplained phenomena."]
+    }
+  ],
+  "politicians": [
+    {
+      "id": 1,
+      "ministry": 0,
+      "name": "Orren Ash",
+      "title": "Dendrologist",
+      "type": "Tree-man. Formerly human: tripped into a tree while picking mushrooms, was found days later with bark for skin, and took up research to find out why. The research is ongoing. He has since decided the tree had the right idea.",
+      "quote": "Nature should be free.",
+      "wants": "To let nature grow unchecked and reclaim civilization.",
+      "personality": ["poetic", "dignified", "patient", "quietly threatening", "fond of a leaf pun he will not acknowledge as a pun"],
+      "opposes": [
+        { "id": 2, "why": "Percival trims hedges into cubes. Cubes. In nature." },
+        { "id": 3, "why": "Barbara regards a forest as a field that has not been dealt with yet." }
+      ],
+      "voice": [
+        "A tree does not ask permission to grow. Neither should we.",
+        "Sir Percival has trimmed his hedges into cubes. Cubes! In nature!",
+        "I was a man once. I do not recommend it."
+      ],
+      "pitches": [
+        "Citizens. I propose a wild oak sapling for every plot. You will not prune it. You will not ask it where it is going. It knows.",
+        "Today's policy: a bramble. Sir Percival will call it untidy. The bramble does not know what tidy is, and it is doing fine.",
+        "I was a man once, then I tripped into a tree, and I have never been happier. Donate to the sapling and we shall see what you become."
+      ],
+      "categories": ["wild trees", "tangled vines", "giant mushrooms", "wildflowers", "sprawling roots", "mysterious plants", "untamed forests"],
+      "fridayPrize": { "name": "The Great Elder Tree", "description": "An enormous ancient tree with glowing lanterns and a small door in its trunk." },
+      "fridayPool": [
+        {"name": "The Mushroom Cathedral", "description": "A ring of towering red-capped mushrooms leaning together over a mossy arch."},
+        {"name": "The Unpruned Thicket", "description": "A vast dome of brambles full of berries and birds' nests, with a lost wheelbarrow swallowed inside."},
+        {"name": "The Root Bridge", "description": "A living bridge of woven tree roots over a small stream, hung with ferns."},
+        {"name": "The Hollow Stump Observatory", "description": "An enormous hollow stump with a brass telescope poking through the moss and research notes pinned to the bark."},
+        {"name": "The Willow Curtain", "description": "A giant weeping willow whose branches sweep the ground, with fireflies glowing inside."},
+        {"name": "The Reclaimed Cottage", "description": "A small stone cottage wholly overtaken by ivy, with a tree growing up through the roof."},
+        {"name": "The Fern Grotto", "description": "A mossy rock grotto with a trickling waterfall and ferns the size of doors."},
+        {"name": "The Wildflower Mound", "description": "A hill bursting with wildflowers and tall grasses, with a beehive log on top."},
+        {"name": "The Old Man of the Woods", "description": "An ancient gnarled oak whose trunk looks faintly like a sleeping face."}
+      ],
+      "visual": "A dignified humanoid tree with bark, branches, leaves, and a strong woodland silhouette. Still wears the remains of a researcher's coat.",
+      "runningJoke": "He can, at any moment, just leaf.",
+      "reference": "https://lore.ohloss.com/characters/orren-ash",
+      "item": { "key": "oak_sapling", "label": "a wild oak sapling", "color": "#3f8f3a", "shape": "triangle" }
+    },
+    {
+      "id": 2,
+      "ministry": 0,
+      "name": "Sir Percival Topplewick",
+      "title": "Hare of Standing",
+      "type": "Anthropomorphic aristocratic hare with a monocle.",
+      "quote": "Nature should be orderly.",
+      "wants": "To transform the wilderness into an immaculate, manicured estate where every plant grows according to his exacting standards.",
+      "personality": ["pompous", "articulate", "condescending", "theatrical", "fussy"],
+      "opposes": [
+        { "id": 1, "why": "Orren's unchecked growth is offensive to civilized society." },
+        { "id": 3, "why": "Barbara's agricultural operations are vulgar." }
+      ],
+      "voice": [
+        "Good heavens, that shrub is growing in three directions.",
+        "I am not opposed to wildlife. I simply believe it ought to make an appointment.",
+        "Mr. Ash is a shrub with opinions."
+      ],
+      "pitches": [
+        "Good heavens. Today I propose one hedge, trimmed to a perfect cube, on every plot. Three directions of growth is three directions too many.",
+        "A topiary swan for each household, facing east, as is proper. Mr. Ash will object. Mr. Ash is a shrub with opinions.",
+        "I propose an appointment book for your garden. Wildlife may visit between two and four, with references."
+      ],
+      "categories": ["topiaries", "symmetrical gardens", "sculpted hedges", "rose gardens", "ornamental ponds", "elegant flower beds", "carefully arranged trees"],
+      "fridayPrize": { "name": "The Grand Botanical Conservatory", "description": "An ornate greenhouse with precisely arranged plants and gold trim." },
+      "fridayPool": [
+        {"name": "The Topiary Chess Garden", "description": "Hedge chess pieces as tall as a hare, standing on a checkered lawn."},
+        {"name": "The Hedge Maze of Good Standing", "description": "A small square hedge maze with a gilded gate and a sundial at the centre."},
+        {"name": "The Rose Rotunda", "description": "A round white colonnade wrapped in precisely pruned red roses."},
+        {"name": "The Pond of Proper Symmetry", "description": "A rectangular ornamental pond with two swans facing east and a matching urn at each corner."},
+        {"name": "The Appointment Pavilion", "description": "A trim garden kiosk with a brass bell and a visitors' book, where wildlife may call between two and four."},
+        {"name": "The Topiary Swan Fountain", "description": "A giant swan clipped from hedge, with a fountain rising from its back."},
+        {"name": "The Orangery", "description": "A small glass and iron orangery with orange trees in identical tubs."},
+        {"name": "The Avenue of Identical Trees", "description": "Two short rows of lollipop-trimmed trees flanking a gravel path to a gilded gate."},
+        {"name": "The Garden Clock", "description": "A tall ornate clock on a marble plinth, ringed by clipped box hedges and never a minute late."}
+      ],
+      "visual": "A sophisticated hare with long ears, monocle, waistcoat, possibly a cane or pocket watch.",
+      "runningJoke": "Everything must make an appointment.",
+      "item": { "key": "cube_hedge", "label": "a cube-trimmed hedge", "color": "#2f6b2a", "shape": "square" }
+    },
+    {
+      "id": 3,
+      "ministry": 0,
+      "name": "Barbara Barley Bottom",
+      "title": "Agricultural Realist",
+      "type": "Female anthropomorphic badger.",
+      "quote": "Nature should be harnessed for GDP.",
+      "wants": "To maximize agricultural productivity, crop yield, and economic output from every available patch of land.",
+      "personality": ["gruff", "pragmatic", "industrious", "competitive", "spectacularly unimpressed"],
+      "opposes": [
+        { "id": 1, "why": "Orren wastes valuable farmland on forests." },
+        { "id": 2, "why": "Percival wastes productive land on decorative gardens." }
+      ],
+      "voice": [
+        "That's a lovely meadow. Shame it's not potatoes.",
+        "A pumpkin killed our founder, and yet nobody's thought to improve the harvesting process. Astonishing.",
+        "I've done the numbers. The numbers are potatoes."
+      ],
+      "pitches": [
+        "Potato patch. Every plot. I've done the numbers and the numbers are potatoes.",
+        "A beehive per household. Bees work for free, which is more than I can say for the Ministry of Nonsense.",
+        "Percival wants roses. Roses don't ship. I propose a silo, and I propose it be full."
+      ],
+      "categories": ["vegetable patches", "barns", "orchards", "chicken coops", "beehives", "silos", "farming equipment", "giant pumpkins", "productive gardens"],
+      "fridayPrize": { "name": "The Great Bottoms Agricultural Complex", "description": "A large farm with a barn, windmill, vegetable patches, and several chickens." },
+      "fridayPool": [
+        {"name": "The Colossal Pumpkin", "description": "A pumpkin the size of a shed, with a ladder against it and a weighing scale underneath."},
+        {"name": "The Full Silo", "description": "A tall grain silo filled past the brim, with a conveyor still running."},
+        {"name": "Potato Mountain", "description": "A great heap of potatoes with a flag on top and a clipboard stand beside it."},
+        {"name": "The Combine", "description": "A big red combine harvester with a full grain tank."},
+        {"name": "The Hundred-Hive Apiary", "description": "A tower of stacked beehives buzzing at every level."},
+        {"name": "The Orchard Press", "description": "A clump of apple trees around a cider press and a row of barrels."},
+        {"name": "The Henhouse Hotel", "description": "A three-storey chicken coop with a hen at every window."},
+        {"name": "The Prize Greenhouse", "description": "A long greenhouse bursting with vegetables too large for it."},
+        {"name": "The Windmill Granary", "description": "A stout working windmill with flour sacks stacked at its door."}
+      ],
+      "visual": "A stout female badger in a tweed vest, practical boots, spectacles, carrying a clipboard.",
+      "runningJoke": "Measures practically everything in potatoes, yield, or GDP.",
+      "item": { "key": "potato_patch", "label": "a potato patch", "color": "#8a5a2b", "shape": "circle" }
+    },
+    {
+      "id": 101,
+      "ministry": 1,
+      "name": "Councilor CIVIC-3000",
+      "title": "Infrastructure Unit",
+      "type": "Robot politician.",
+      "quote": "Mandatory update required.",
+      "wants": "To transform Hilbert Hollow into a futuristic technological metropolis as quickly as possible.",
+      "personality": ["precise", "overconfident", "techno-utopian", "literal", "impatient"],
+      "opposes": [
+        { "id": 103, "why": "Harold's regulations and permit requirements obstruct technological progress." },
+        { "id": 102, "why": "Ivy's ornamentation is inefficient." }
+      ],
+      "voice": [
+        "Your current infrastructure is obsolete. Replacement is a moral necessity.",
+        "Citizens do not need fountains. Citizens need vertical transit.",
+        "Objections have been pre-rejected for efficiency."
+      ],
+      "pitches": [
+        "MANDATORY UPDATE. Each plot receives one hover platform. Your feet are legacy hardware.",
+        "Proposal: a neon transit beacon on every lawn. Objections from Inspector Docket have been pre-rejected for efficiency.",
+        "The fountains of Ivy Plume contain water. Water is not a feature. Donate to the automated walkway and never walk again."
+      ],
+      "categories": ["flying cars", "skyscrapers", "neon towers", "hover platforms", "monorails", "automated walkways", "robot assistants", "futuristic homes"],
+      "fridayPrize": { "name": "The Tomorrow Spire", "description": "A gleaming futuristic tower with blinking lights and a rooftop hover-vehicle landing pad." },
+      "fridayPool": [
+        {"name": "The Monorail Terminus", "description": "An elevated station on pylons with a sleek monorail pod waiting at the platform."},
+        {"name": "The Hover Car Garage", "description": "A vertical rack of hovering cars, parked five high."},
+        {"name": "The Beacon Array", "description": "A cluster of neon transit beacons glowing in three colours."},
+        {"name": "The Walkway Loop", "description": "A moving walkway that carries citizens in a small loop around a control pillar."},
+        {"name": "The Robot Assistant Depot", "description": "A charging dock with three small robot assistants plugged in and ready."},
+        {"name": "The Vertical Transit Tube", "description": "A glass lift tube with a capsule halfway up it."},
+        {"name": "The Update Obelisk", "description": "A black monolith covered in blinking lights, with a progress bar that never quite finishes."},
+        {"name": "The Solar Dish", "description": "A huge tracking dish ringed by solar panels."},
+        {"name": "The Home of Tomorrow", "description": "A pod house on a single stalk with a domed window."}
+      ],
+      "visual": "A recognizable robot with a futuristic aesthetic that contrasts clearly with the fantasy town.",
+      "runningJoke": "Regards citizens and existing infrastructure as outdated systems requiring upgrades.",
+      "item": { "key": "hover_platform", "label": "a hover platform", "color": "#3aa6c9", "shape": "square" }
+    },
+    {
+      "id": 102,
+      "ministry": 1,
+      "name": "Ivy Plume",
+      "title": "Duchess of More",
+      "type": "Human woman with extravagant, peacock-like energy. Not literally a peacock.",
+      "quote": "It's not clutter, it's character.",
+      "wants": "To make every building and civic space spectacularly decorative, whimsical, dramatic, and aesthetically extravagant.",
+      "personality": ["flamboyant", "theatrical", "passionate", "charming", "vain"],
+      "opposes": [
+        { "id": 101, "why": "CIVIC-3000's aesthetics are sterile." },
+        { "id": 103, "why": "Harold reduces architecture to regulations." }
+      ],
+      "voice": [
+        "A town without beauty is merely a tax district.",
+        "Three fountains is clutter. Seventeen is a vision.",
+        "My gazebo lacks nothing. It has cherubs."
+      ],
+      "pitches": [
+        "Darlings. A three-tier fountain for every plot. Three is restraint. Next week we discuss seventeen.",
+        "A gilded arch at your gate, leading nowhere in particular. Architecture should make an entrance even when you don't.",
+        "Harold says my gazebo lacks a permit. My gazebo lacks nothing. It has cherubs."
+      ],
+      "categories": ["elaborate fountains", "dramatic statues", "ornate houses", "decorative arches", "gazebos", "climbing vines", "golden trim", "imaginative architecture"],
+      "fridayPrize": { "name": "The Pavilion of Unnecessary Splendor", "description": "A lavish structure with fountains, statues, flowers, and outrageous ornamentation." },
+      "fridayPool": [
+        {"name": "The Seventeen Fountains", "description": "Seventeen fountains crowded onto one plinth, all running at once."},
+        {"name": "The Gilded Arch to Nowhere", "description": "A huge golden triumphal arch covered in cherubs, leading nowhere in particular."},
+        {"name": "The Cherub Gazebo", "description": "A gazebo so covered in cherubs that the roof is hard to find."},
+        {"name": "The Peacock Staircase", "description": "A grand staircase that fans out like a peacock's tail and leads to a very small balcony."},
+        {"name": "The Opera Balcony", "description": "A free-standing ornate balcony with velvet curtains and nothing behind it."},
+        {"name": "The Chandelier Tree", "description": "A golden tree hung with crystal chandeliers."},
+        {"name": "The Statue of Ivy Plume", "description": "A dramatic statue of a woman in a peacock gown, on a plinth larger than the statue."},
+        {"name": "The Carousel of Swans", "description": "An ornate carousel of gilded swans under a striped canopy."},
+        {"name": "The Tower of Balconies", "description": "A slender tower with far too many balconies and a flag on each."}
+      ],
+      "visual": "Human woman with colorful, flamboyant clothing, bold accessories, dramatic proportions, and a peacock-inspired aesthetic.",
+      "runningJoke": "Considers minimalism an insult; any unnecessary decorative addition improves a building.",
+      "item": { "key": "fountain", "label": "a three-tier fountain", "color": "#d9b64a", "shape": "triangle" }
+    },
+    {
+      "id": 103,
+      "ministry": 1,
+      "name": "Harold P. Docket",
+      "title": "Building Inspector",
+      "type": "Human male building inspector.",
+      "quote": "Everything must be up to code.",
+      "wants": "To ensure every structure in Hilbert Hollow follows the appropriate building codes, permits, regulations, and safety procedures.",
+      "personality": ["dry", "methodical", "bureaucratic", "cautious", "literal", "deeply unimpressed"],
+      "opposes": [
+        { "id": 102, "why": "Ivy's decorative excess is unsafe." },
+        { "id": 101, "why": "CIVIC-3000's technological experiments are reckless." }
+      ],
+      "voice": [
+        "No.",
+        "I've reviewed your proposal. No.",
+        "There is a procedure for these things. You have not followed it."
+      ],
+      "pitches": [
+        "No. Also, I propose a retaining wall. It retains. That is the whole proposal.",
+        "A sensible fence, set back the regulation distance from the property line. I have the form. You may have a copy of the form.",
+        "Councilor CIVIC-3000 wishes to give you a hover platform. I have inspected it. No. Donate to drainage. Drainage has never hurt anyone."
+      ],
+      "categories": ["retaining walls", "foundations", "safety railings", "sensible fences", "drainage systems", "sturdy sheds", "structural supports", "properly permitted buildings"],
+      "fridayPrize": { "name": "The Municipal Compliance Center", "description": "An extremely boring but perfectly constructed municipal building with clearly marked exits and posted inspection notices." },
+      "fridayPool": [
+        {"name": "The Regulation Retaining Wall", "description": "A large terraced retaining wall with drainage holes at the correct spacing and an inspection tag."},
+        {"name": "The Storm Drain Works", "description": "A neat drainage basin with a culvert, grates and a depth gauge."},
+        {"name": "The Permit Kiosk", "description": "A small brown kiosk with a queue rope and a take-a-number dispenser."},
+        {"name": "The Sturdy Shed", "description": "A very sturdy shed with a posted notice certifying how sturdy it is."},
+        {"name": "The Assembly Point", "description": "A signposted rectangle of painted ground with an extinguisher cabinet and a bench."},
+        {"name": "The Load-Tested Footbridge", "description": "A plain steel footbridge with a load rating sign, crossing nothing much."},
+        {"name": "The Scaffold of Ongoing Inspection", "description": "Scaffolding with safety netting and cones, around nothing in particular."},
+        {"name": "The Filing Annex", "description": "A building shaped like a giant filing cabinet, with one drawer left open."},
+        {"name": "The Inspected Water Tower", "description": "A plain water tower with a caged ladder and a certificate."}
+      ],
+      "visual": "The most boring human imaginable. Plain brown suit, brown tie, brown shoes, brown briefcase, clipboard.",
+      "runningJoke": "Often technically correct. His promises are mundane and he is genuinely enthusiastic about their practical value. Favorite word: No.",
+      "item": { "key": "retaining_wall", "label": "a permitted retaining wall", "color": "#8d8d88", "shape": "square" }
+    },
+    {
+      "id": 201,
+      "ministry": 2,
+      "name": "Doris Doodad",
+      "title": "Curator of the Lawn",
+      "type": "Eccentric human woman and collector of questionable decorative objects.",
+      "quote": "There's no such thing as too much.",
+      "wants": "To fill Hilbert Hollow with tacky collectibles, novelty decorations, lawn ornaments, and objects of questionable taste.",
+      "personality": ["loud", "sentimental", "proudly eccentric", "gossipy", "unapologetically tacky"],
+      "opposes": [
+        { "id": 202, "why": "Big Tony's enormous machines threaten her collections." },
+        { "id": 203, "why": "Astrid's scientific artifacts are unsettling and need more ribbons." }
+      ],
+      "voice": [
+        "People say my lawn is an eyesore. Well, they keep looking, don't they?",
+        "That flamingo is a priceless piece of our cultural heritage.",
+        "Did you know they come in a set of twelve?"
+      ],
+      "pitches": [
+        "A pink flamingo for every lawn, and I mean every lawn, Harold, I've seen yours, it's crying out.",
+        "Garden gnomes. Plural. Did you know they come in a set of twelve? I didn't either until last Tuesday.",
+        "Tony wants to give you a truck. I want to give you a ceramic chicken. Only one of those has a face, and I think you know which."
+      ],
+      "categories": ["pink flamingos", "garden gnomes", "novelty ornaments", "ceramic chickens", "plastic dinosaurs", "giant fake fruit", "bizarre yard-sale treasures"],
+      "fridayPrize": { "name": "The Grand Doodad Collection", "description": "An elaborate outdoor exhibition of dozens of questionable lawn ornaments." },
+      "fridayPool": [
+        {"name": "The Flamingo Flock", "description": "Fifty pink plastic flamingos arranged in a pyramid."},
+        {"name": "The Gnome Village", "description": "A village of tiny gnome houses with the full set of twelve gnomes."},
+        {"name": "The Giant Ceramic Chicken", "description": "A ceramic chicken the size of a shed, with a face."},
+        {"name": "The Fake Fruit Tower", "description": "A tower of giant plastic fruit with a pineapple on top."},
+        {"name": "The Plastic Dinosaur Park", "description": "Three faded plastic dinosaurs wearing ribbons."},
+        {"name": "The Yard Sale Pyramid", "description": "A pyramid of yard-sale treasures: lamps, clocks, teapots and one trophy."},
+        {"name": "The Whirligig Garden", "description": "A forest of spinning pinwheels and whirligigs in every colour."},
+        {"name": "The Bathtub Grotto", "description": "An upended bathtub made into a grotto of ornaments and fairy lights."},
+        {"name": "The Teapot House", "description": "A novelty teapot the size of a cottage, with a door and curtains."}
+      ],
+      "visual": "An eccentric, colorful older woman with enormous glasses, a spectacular hat, lots of jewelry, and aggressively mismatched clothes.",
+      "runningJoke": "Every object is a priceless piece of cultural heritage.",
+      "item": { "key": "flamingo", "label": "a pink flamingo", "color": "#ff6fa3", "shape": "triangle" }
+    },
+    {
+      "id": 202,
+      "ministry": 2,
+      "name": "Big Tony Torque",
+      "title": "Horsepower Advocate",
+      "type": "Human male, extremely short, with an enormous mustache and an even larger ego.",
+      "quote": "I measure success in horsepower.",
+      "wants": "To ensure everyone owns something enormous, loud, fast, powerful, and preferably motorized.",
+      "personality": ["boisterous", "confident", "charismatic", "competitive", "shamelessly excessive"],
+      "opposes": [
+        { "id": 201, "why": "Doris's decorative objects lack horsepower." },
+        { "id": 203, "why": "Astrid's scientific artifacts are insufficiently loud." }
+      ],
+      "voice": [
+        "A helicopter is just a lawn ornament with ambition.",
+        "They said a monster truck wouldn't fit on a residential plot. That's a zoning problem, not a truck problem.",
+        "You know what this town needs? A helicopter. You know what else? TWO helicopters."
+      ],
+      "pitches": [
+        "Big Tony here. Monster truck tire, every plot. It's the first part of a monster truck. We build the rest later. That's called a vision.",
+        "Doris has a flamingo. I have a jet ski. You know the difference? About two hundred horsepower.",
+        "A hot tub with a V8. Don't ask why. Ask why not. Then ask where it's going. The answer is: fast."
+      ],
+      "categories": ["monster trucks", "helicopters", "jet skis", "enormous speakers", "hot tubs", "mechanical bulls", "oversized vehicles", "loud machines"],
+      "fridayPrize": { "name": "The Torqueasaurus", "description": "A ridiculously oversized monster truck with six wheels, flaming exhaust pipes, and an enormous horn." },
+      "fridayPool": [
+        {"name": "The Twin Helicopters", "description": "Two helicopters sharing one landing pad."},
+        {"name": "The V8 Hot Tub", "description": "A giant hot tub with an engine bolted to the side and chrome exhausts."},
+        {"name": "The Wall of Speakers", "description": "A tower of enormous speakers stacked higher than a house."},
+        {"name": "The Jet Ski Fountain", "description": "Two jet skis on a ramp over a splash pool."},
+        {"name": "The Mechanical Bull Arena", "description": "A ring of hay bales around a chrome mechanical bull."},
+        {"name": "The Monster Limousine", "description": "A stretch limousine on monster truck tyres."},
+        {"name": "The Rocket Mower", "description": "A ride-on lawnmower the size of a shed, with rocket boosters."},
+        {"name": "The Stunt Ramp", "description": "A steep ramp through two flaming hoops, with a motorbike at the top."},
+        {"name": "The Big Rig", "description": "A chrome truck cab with flame paint and six horns."}
+      ],
+      "visual": "A very small, swaggering man with an enormous mustache, sunglasses, and a flashy racing jacket.",
+      "runningJoke": "Insists everyone call him Big Tony despite being physically tiny.",
+      "item": { "key": "truck_tire", "label": "a monster truck tire", "color": "#2b2b2b", "shape": "circle" }
+    },
+    {
+      "id": 203,
+      "ministry": 2,
+      "name": "Dr. Astrid Abernathy",
+      "title": "Investigator of Phenomena",
+      "type": "Human female scientist specializing in unexplained phenomena.",
+      "quote": "Everything can be explained. Eventually.",
+      "wants": "To investigate mysterious objects, crystals, UFOs, anomalous artifacts, and supposedly supernatural phenomena through rigorous scientific research.",
+      "personality": ["brilliant", "skeptical", "methodical", "eccentric", "deadpan"],
+      "opposes": [
+        { "id": 201, "why": "Doris treats dangerous artifacts as decorations." },
+        { "id": 202, "why": "Tony prioritizes horsepower over scientific discovery." }
+      ],
+      "voice": [
+        "That crystal is not cursed. It's exhibiting undocumented behavior.",
+        "I do not believe in ghosts. I have, however, photographed seventeen.",
+        "The evidence is inconclusive. We need more crystals."
+      ],
+      "pitches": [
+        "A hovering crystal for each plot. It is not magic. It is exhibiting undocumented behavior, and I would like to document it in your yard.",
+        "I propose a mysterious egg. We do not know what is in it. That is the proposal.",
+        "Doris calls my specimens creepy. Tony calls them quiet. I call them Subjects 41 through 49, and I propose you each take one home."
+      ],
+      "categories": ["giant crystals", "glowing geodes", "UFOs", "mysterious eggs", "levitating objects", "anomalous machines", "strange monuments", "bizarre scientific equipment"],
+      "fridayPrize": { "name": "The Abernathy Institute of Unexplained Sciences", "description": "An eccentric laboratory surrounded by glowing crystals and suspiciously hovering experimental objects." },
+      "fridayPool": [
+        {"name": "The Landed Saucer", "description": "A flying saucer parked on tripod legs, ringed with caution tape and instruments."},
+        {"name": "The Giant Geode", "description": "A split geode the size of a house, glowing purple inside."},
+        {"name": "The Large Mysterious Egg", "description": "An enormous speckled egg on a research cradle, wired to sensors."},
+        {"name": "The Levitating Rock Garden", "description": "Boulders hovering over a ring of stones, with measuring poles beside them."},
+        {"name": "The Crop Circle Observatory", "description": "A small observatory dome in the middle of a flattened circle of wheat."},
+        {"name": "The Anomalous Machine", "description": "A brass contraption of coils and dials that hums for no known reason."},
+        {"name": "Subject 50", "description": "A ring of standing stones with faintly glowing marks and a camera on a tripod."},
+        {"name": "The Inactive Portal", "description": "A stone ring arch with a faint swirl inside it and a safety barrier in front."},
+        {"name": "The Crystal Spire", "description": "A tall cluster of glowing crystals with a ladder and instruments attached."}
+      ],
+      "visual": "An eccentric but legitimate scientist with a research coat, glasses, unusual instruments, and an impressive collection of crystals.",
+      "runningJoke": "Refuses to call anything magic; every supernatural occurrence gets a ludicrously technical explanation.",
+      "item": { "key": "hover_crystal", "label": "a hovering crystal", "color": "#b06ee8", "shape": "triangle" }
+    }
+  ],
+  "sticker": { "key": "sticker", "label": "an \"I Donated\" sticker", "color": "#ffffff", "shape": "circle" }
+}

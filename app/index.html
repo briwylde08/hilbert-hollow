@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <title>Hilbert Hollow</title>
+    <style>
+      :root { --ink: #1d1a16; --paper: #f1e6c8; --brass: #b08d57; --ok: #2a9d4b; --err: #d2402d; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #1b2a14; color: var(--paper); font-family: ui-monospace, Menlo, monospace; }
+      #app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+      /* Phones and tablets: the town needs a keyboard to walk, so say so before anything else. */
+      #desktop-note { display: none; position: fixed; inset: 0; z-index: 50; background: #1b2a14f2; padding: 24px; text-align: center; align-items: center; justify-content: center; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; }
+      #desktop-note button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #ffffff44; background: #ffffff22; color: var(--paper); cursor: pointer; }
+      @media (pointer: coarse), (max-width: 760px) { #desktop-note:not(.dismissed) { display: flex; } }
+      #game { position: absolute; inset: 0; }
+      #game canvas { image-rendering: pixelated; }
+      #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 14px; align-items: center; padding: 6px 12px; background: #00000088; font-size: 12px; z-index: 5; white-space: nowrap; }
+      #topbar .grow { flex: 1; }
+      #topbar button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid #ffffff44; background: #ffffff22; color: var(--paper); cursor: pointer; }
+      #overlay { position: absolute; inset: 0; background: #00000077; display: none; z-index: 10; }
+      #overlay.open { display: block; }
+      .modal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(640px, 92vw); max-height: 86vh; overflow: auto; background: var(--paper); color: var(--ink); border: 4px solid var(--brass); border-radius: 10px; padding: 18px 22px; display: none; z-index: 11; }
+      .modal.open { display: block; }
+      .modal h2 { margin: 0 0 10px; font-size: 18px; }
+      .modal h3 { margin: 14px 0 6px; font-size: 14px; }
+      .modal h3.section { margin: 16px 0 4px; font-size: 16px; font-weight: bold; }
+      #modal-board h3 { font-size: 16px; } /* every heading on the notice board at one size */
+      .modal details.fold { margin: 16px 0 4px; }
+      .modal details.fold > summary { font-size: 16px; font-weight: bold; cursor: pointer; }
+      .modal p { margin: 8px 0; line-height: 1.45; }
+      .modal .muted { opacity: 0.7; font-size: 13px; }
+      .modal .err { color: var(--err); }
+      .modal .big { font-size: 34px; margin: 6px 0; }
+      .modal .inscription { font-family: Georgia, "Times New Roman", serif; font-size: 20px; text-align: center; letter-spacing: 0.04em; margin: 18px 0; color: #4a3418; }
+      .modal .chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-bottom: 8px; }
+      .modal code { word-break: break-all; font-size: 12px; }
+      .modal table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      .modal td { padding: 4px 6px; border-bottom: 1px solid #0001; }
+      .modal td.num { text-align: right; white-space: nowrap; }
+      .modal tr.lead td { font-weight: bold; }
+      .modal button, .modal input { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid #0003; background: #fff; color: var(--ink); }
+      .modal textarea { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid #0003; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; resize: vertical; }
+      .modal button { cursor: pointer; background: var(--brass); border-color: #7a5c2e; color: #fff; }
+      .modal button:disabled { opacity: 0.5; cursor: default; }
+      .modal .promise { display: flex; align-items: center; gap: 12px; }
+      .modal .promise p { margin: 0; }
+      .modal .sprite { width: 96px; height: 96px; image-rendering: pixelated; flex: none; background: #0001; border-radius: 8px; }
+      .modal .sprite.landmark { width: 128px; height: 128px; }
+      .modal button.waiting { opacity: 0.85; }
+      .modal button.waiting::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4, end) infinite; }
+      @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+      .modal .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+      .modal .close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--ink); font-size: 18px; cursor: pointer; }
+      .registrar { display: flex; gap: 18px; align-items: flex-start; }
+      .registrar-main { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .registrar-main canvas { image-rendering: pixelated; background: #5b8c3a; border: 2px solid #7a5c2e; border-radius: 6px; }
+      .registrar-picks { flex: 1; }
+      .registrar-picks h3 { margin: 8px 0 4px; }
+      .species { display: flex; flex-wrap: wrap; gap: 6px; }
+      .species button { padding: 4px 10px; border-radius: 12px; border: 2px solid #0003; background: #c9b27c; cursor: pointer; font: inherit; }
+      .species button.on { border-color: var(--brass); background: #e9c46a; }
+      .bases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .bases canvas { image-rendering: pixelated; width: 100%; background: #c9b27c; border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+      .bases canvas.on { border-color: var(--brass); background: #e9c46a; }
+      .roll > div { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: #ddcfa6; margin: 6px 0; }
+      .roll > div.me { background: #e9c46a; }
+      .roll canvas { width: 48px; height: 48px; flex: none; image-rendering: pixelated; border-radius: 6px; border: 2px solid #7a5c2e; }
+      .roll .who { flex: 1; min-width: 0; line-height: 1.35; }
+      .roll .who b { display: block; overflow: hidden; text-overflow: ellipsis; }
+      .roll .who small { opacity: 0.75; }
+      .roll button { flex: none; }
+      .roll button.star { font-size: 18px; line-height: 1; padding: 4px 8px; background: none; border: none; cursor: pointer; color: #7a5c2e; }
+      .roll button.star.on { color: #b8860b; }
+      #roll-search { width: 100%; box-sizing: border-box; margin-bottom: 4px; }
+      .houses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .houses figure { margin: 0; padding: 6px; background: #c9b27c; border: 2px solid transparent; border-radius: 8px; cursor: pointer; text-align: center; font-size: 13px; }
+      .houses figure.on { border-color: var(--brass); background: #e9c46a; }
+      .houses img { width: 100%; image-rendering: pixelated; display: block; margin-bottom: 4px; }
+      .yards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .yards button { padding: 8px 10px; border-radius: 8px; border: 2px solid #0003; background: #c9b27c; cursor: pointer; font: inherit; text-align: left; line-height: 1.35; }
+      .yards button.on { border-color: var(--brass); background: #e9c46a; }
+      .yards small { display: block; opacity: 0.75; font-size: 12px; }
+      .things { display: flex; flex-direction: column; gap: 4px; }
+      .things div { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 6px; background: #c9b27c66; border-radius: 6px; }
+      .things img { width: 40px; height: 40px; flex: none; object-fit: contain; image-rendering: pixelated; }
+      .things span { flex: 1; min-width: 0; }
+      .things button { font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 2px solid #0003; background: #c9b27c; cursor: pointer; }
+      .receipt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+      .receipt .card { background: #c9b27c66; border: 2px solid #0002; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+      .receipt .card h4 { margin: 0 0 6px; font-size: 13px; }
+      .receipt dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+      .receipt dt { opacity: 0.7; }
+      .receipt dd { margin: 0; word-break: break-all; font-family: ui-monospace, Menlo, monospace; }
+      .receipt .hi { background: #e9c46a; border-radius: 3px; padding: 0 3px; }
+      .addr { font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+      .copy { font: inherit; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 2px solid #0003; background: #c9b27c; cursor: pointer; margin-left: 6px; }
+      .tabs { display: flex; gap: 6px; margin: 0 0 12px; border-bottom: 2px solid #0002; }
+      .tab { font: inherit; padding: 6px 14px; border: 2px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: transparent; cursor: pointer; opacity: 0.7; }
+      .tab.on { background: #e9c46a; border-color: var(--brass); opacity: 1; }
+      dl.account { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 10px 0; font-size: 14px; }
+      dl.account dt { opacity: 0.7; }
+      dl.account dd { margin: 0; }
+      .tut { display: flex; gap: 18px; align-items: flex-start; }
+      .tut-teller { width: 150px; flex: none; text-align: center; font-size: 13px; }
+      .tut-teller canvas { width: 144px; height: 144px; image-rendering: pixelated; background: #5b8c3a; border: 2px solid #7a5c2e; border-radius: 6px; display: block; margin: 0 auto; }
+      .tut-main { flex: 1; }
+      #tut-video-wrap { margin: 22px 0 14px; }
+      #tut-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 2px solid #7a5c2e; border-radius: 6px; }
+      .intro-stage { position: relative; margin: 22px 0 10px; }
+      #intro-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 2px solid #7a5c2e; border-radius: 6px; }
+      .intro-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 20px; padding: 12px 26px; box-shadow: 0 4px 16px #000a; }
+      .intro-stage.ended #intro-video { filter: brightness(0.55); }
+      #tut-read > summary { display: none; cursor: pointer; font-size: 13px; opacity: 0.75; margin: 4px 0; }
+      .has-video #tut-read > summary { display: list-item; }
+      .tut-main p { font-size: 14px; line-height: 1.5; }
+      .tut-do { margin: 12px 0; padding: 10px 12px; background: #e9c46a; border-left: 4px solid var(--brass); border-radius: 6px; font-size: 14px; }
+      .tut-nav { display: flex; align-items: center; gap: 8px; }
+      .tut-spacer { flex: 1; }
+      #tut-card { position: absolute; left: 50%; bottom: max(104px, 15vh); transform: translateX(-50%); width: min(560px, 90vw); background: #f1e6c8; color: var(--ink); border: 3px solid var(--brass); border-radius: 10px; padding: 14px 16px; z-index: 15; font-size: 14px; line-height: 1.5; box-shadow: 0 6px 20px #0006; }
+      #tut-card .row { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+      .swatches button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #0003; cursor: pointer; }
+      .swatches button.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--brass); }
+      .choices { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+      .choices button { font: inherit; color: var(--ink); text-align: left; padding: 7px 12px; border-radius: 8px; border: 2px solid #0003; background: #c9b27c; cursor: pointer; }
+      .choices button:hover, .choices button:focus-visible { background: #e9c46a; border-color: var(--brass); outline: none; }
+      .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+      .people button { font: inherit; font-size: 12px; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 8px; border: 2px solid #0002; background: #c9b27c55; cursor: pointer; }
+      .people button.on { background: #e9c46a; border-color: var(--brass); }
+      .people img { width: 48px; height: 48px; image-rendering: pixelated; }
+      .people .noface { height: 48px; display: flex; align-items: center; opacity: 0.6; }
+      .people small { opacity: 0.7; }
+      .modal .card { background: #c9b27c66; border: 2px solid #0002; border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 13px; }
+      .modal .card h4 { margin: 0 0 8px; font-size: 14px; }
+      .eq { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 6px 0 10px; }
+      .eq > div { min-width: 0; }
+      .eq small { display: block; opacity: 0.7; }
+      .eq code { font-family: ui-monospace, Menlo, monospace; word-break: break-all; font-size: 12px; }
+      .eq code.hi { background: #e9c46a; border-radius: 3px; padding: 0 5px; font-size: 16px; }
+      .eq .op { font-size: 20px; opacity: 0.6; }
+      table.ledger { font-size: 12.5px; }
+      table.ledger th { text-align: left; font-weight: normal; opacity: 0.7; padding: 2px 6px; }
+      table.ledger tbody tr { cursor: pointer; }
+      table.ledger tbody tr:hover, table.ledger tbody tr:focus-visible { background: #e9c46a66; outline: none; }
+      #toasts { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+      .toast { background: #1d1a16ee; color: var(--paper); padding: 10px 14px; border-radius: 8px; max-width: 360px; font-size: 13px; opacity: 0; transform: translateY(8px); transition: all 0.3s; border-left: 4px solid var(--brass); }
+      .toast.show { opacity: 1; transform: none; }
+      .toast.ok { border-left-color: var(--ok); }
+      .toast.err { border-left-color: var(--err); }
+      .toast a { color: #ffd77a; }
+    </style>
+  </head>
+  <body>
+    <div id="desktop-note" role="dialog" aria-label="Best on desktop">
+      <p><b>Hilbert Hollow is best on a desktop.</b></p>
+      <p>You walk the town with the arrow keys, so it needs a keyboard and a wider screen than this one.</p>
+      <button id="desktop-note-go">Look around anyway</button>
+    </div>
+    <div id="app">
+      <div id="game"></div>
+
+      <div id="topbar">
+        <strong>HILBERT HOLLOW</strong>
+        <span id="topbar-cycle">day —</span>
+        <span class="grow"></span>
+        <span id="topbar-budget">—</span>
+        <span id="topbar-balance">—</span>
+        <span id="topbar-wallet">not signed in</span>
+        <button id="topbar-sound" title="Sound on or off" aria-pressed="true">sound</button>
+        <button id="topbar-roll" title="Who else lives in town, and their plots">citizens</button>
+        <button id="topbar-plot" title="Go to your plot and customize it">plot</button>
+        <button id="topbar-look" title="Your account and how your citizen looks">character</button>
+        <button id="topbar-signout" title="Forget this wallet on this device">sign out</button>
+      </div>
+
+      <div id="overlay"></div>
+
+      <div class="modal" id="modal-signin">
+        <h2>Welcome to Hilbert Hollow</h2>
+        <p>Nine politicians, three ministries, and a founder who was killed by a pumpkin. Check in with a passkey. The town makes you a wallet, which is a small contract of your own, and gives you 10 test XLM a day to spend on politicians. No extension, no seed phrase. Test XLM has no value.</p>
+        <div class="row"><label for="signin-name">what should the register call you?</label> <input id="signin-name" placeholder="optional" maxlength="24" /></div>
+        <div class="row">
+          <button id="signin-create">I'm new here</button>
+          <button id="signin-connect">I've been here before</button>
+        </div>
+        <p class="muted">More than one citizen on this device? <button id="signin-switch" class="copy">Use a different passkey</button></p>
+        <p id="signin-status" class="muted"></p>
+      </div>
+
+      <div class="modal" id="modal-welcome" style="width: min(440px, 92vw)">
+        <button class="close" data-close>×</button>
+        <h2 id="welcome-title">Welcome back</h2>
+        <p id="welcome-text" class="muted">Want the story again? Six short pages from Midge, Edmund, Mateo and Tansy, then a short walk round the town.</p>
+        <div class="row"><button id="welcome-watch">Watch the tutorial</button> <button id="welcome-skip">Not now</button></div>
+      </div>
+      <div class="modal" id="modal-donate">
+        <button class="close" data-close>×</button>
+        <h2 id="donate-name"></h2>
+        <span id="donate-ministry" class="chip"></span>
+        <p id="donate-quote" class="muted"></p>
+        <div class="tabs" role="tablist">
+          <button id="donate-tab-today" class="tab on" role="tab">today's item</button>
+          <button id="donate-tab-friday" class="tab" role="tab">Friday's landmark</button>
+        </div>
+        <div id="donate-pane-today">
+          <p id="donate-pitch"></p>
+          <div class="promise"><img id="donate-sprite" class="sprite" hidden alt="" /><p id="donate-item"></p></div>
+          <p id="donate-making" class="muted" hidden>Item image is being created. Check back soon.</p>
+          <p id="donate-extra" class="muted" style="font-size: 12px"></p>
+        </div>
+        <div id="donate-pane-friday" hidden>
+          <div class="promise"><img id="donate-landmark" class="sprite landmark" hidden alt="" /><p id="donate-friday"></p></div>
+          <p id="donate-lm-making" class="muted" hidden>Landmark image is being created. Check back soon.</p>
+          <p id="donate-friday-desc" class="muted"></p>
+          <p class="muted" style="font-size: 12px">Your champion is whoever you gave the most XLM to this week. The notice board in the square explains the general election.</p>
+        </div>
+        <h3 class="section">Donating</h3>
+        <p class="muted">This politician's address: <code id="donate-w" class="addr"></code><button id="donate-copy" class="copy" title="Copy the W address">copy</button><br />Same Town Hall, different number on the end. Donating with the button below calls the Town Hall, and that is what counts.</p>
+        <div class="row">
+          <label for="donate-amount">donate</label>
+          <input id="donate-amount" type="number" min="0.1" step="0.5" value="1" style="width: 100px" /> XLM
+          <span id="donate-left" class="muted"></span>
+        </div>
+        <p class="muted" style="font-size: 12px">One politician wins per ministry per day. Donating here locks in your pick for this ministry until the day closes; you can donate more to them, but not switch.</p>
+        <div class="row"><button id="donate-go">Donate, with your passkey</button></div>
+        <p id="donate-status" class="muted"></p>
+      </div>
+
+      <div class="modal" id="modal-board">
+        <button class="close" data-close>×</button>
+        <h2>Notice board</h2>
+        <div class="tabs" role="tablist">
+          <button id="board-tab-today" class="tab on" role="tab">today's races</button>
+          <button id="board-tab-general" class="tab" role="tab">general election</button>
+          <button id="board-tab-source" class="tab" role="tab">how donations are counted</button>
+          <span class="tut-spacer"></span>
+          <button id="board-how" class="tab" title="The six tutorial pages on muxed addresses, Bell, and what it is for">tutorial</button>
+        </div>
+        <div id="board-body"></div>
+        <div id="board-general" hidden></div>
+        <div id="board-source" hidden>
+          <p>This board doesn't read the Stellar ledger directly. It asks the town's register, which keeps a copy of every donation event.</p>
+          <p><b>1. Events on the ledger</b></p>
+          <p>Every donation made at a lectern creates two events on Stellar:</p>
+          <p><b>A transfer:</b> Written by the XLM token contract. It shows the XLM arriving at the Town Hall, with the politician's number beside the amount.</p>
+          <p><b>A receipt:</b> Written by the Town Hall's donate function. It records the day, the citizen, the politician, the ministry, and the amount.</p>
+          <p>A payment sent straight to a politician's W address creates only the transfer.</p>
+          <p><b>2. The register</b></p>
+          <p>Every minute, the register checks Stellar for new events using an RPC call called <code>getEvents</code>. It's looking for two things: money transfers and donation receipts.</p>
+          <p>The difference matters:</p>
+          <p><b>Transfer + matching receipt:</b> A valid campaign donation. The money was transferred, and the Town Hall confirmed the donation in the same transaction. It counts toward the election.</p>
+          <p><b>Transfer without a receipt:</b> Money reached the Town Hall, tagged with a politician's number, but no donation was recorded. It doesn't count toward the election. These are listed under "Donations that didn't count."</p>
+          <p><b>One exception, which still counts toward no election:</b> for a day after each race, the Town Hall's address also answers to a number for each prize in it. A whole day's stipend sent to that number buys the prize. It's a transfer without a receipt, and the register reads the number to know which prize you bought.</p>
+          <p>The register keeps track of the valid donations and uses them to determine the winners.</p>
+          <p>At the end of each day, it names a winner for each ministry. At the end of each week, it works out each citizen's champion and the winner of the general election.</p>
+          <p><b>3. This board</b></p>
+          <p>When you open the board, the register adds up today's valid donations for each politician and counts their backers. It also totals the donations that didn't count.</p>
+          <p>The general election tab does the same for the whole week. The prizes next to each name come from the register too.</p>
+        </div>
+      </div>
+
+      <div class="modal" id="modal-run">
+        <button class="close" data-close>×</button>
+        <h2 id="run-title">Run for office</h2>
+        <div id="run-body"></div>
+      </div>
+      <div class="modal" id="modal-intro">
+        <button class="close" data-close>×</button>
+        <div class="intro-stage">
+          <video id="intro-video" playsinline preload="metadata"></video>
+          <button id="intro-play" class="intro-btn">Play Intro</button>
+          <button id="intro-next" class="intro-btn" hidden>Play Tutorial</button>
+        </div>
+        <div class="row"><span class="tut-spacer"></span><a id="intro-skip" href="#" class="muted" style="font-size: 12px">skip the intro</a></div>
+      </div>
+      <div class="modal" id="modal-tutorial">
+        <button class="close" data-close>×</button>
+        <button id="tut-to-board" class="copy" hidden style="margin-bottom: 8px">← back to the notice board</button>
+        <div id="tut-video-wrap" hidden><video id="tut-video" controls playsinline preload="metadata"></video></div>
+        <div class="tut">
+          <div class="tut-teller">
+            <canvas id="tut-portrait" width="144" height="144"></canvas>
+            <div id="tut-teller" class="muted"></div>
+          </div>
+          <div class="tut-main">
+            <h2 id="tut-title"></h2>
+            <details id="tut-read" open><summary>Read this page</summary><div id="tut-body"></div></details>
+            <div id="tut-do" class="tut-do"></div>
+            <div class="row tut-nav">
+              <span id="tut-dots" class="muted"></span>
+              <span class="tut-spacer"></span>
+              <button id="tut-skip" class="copy">skip</button>
+              <button id="tut-back">back</button>
+              <button id="tut-next">next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tut-card" hidden>
+        <div id="tut-card-text"></div>
+        <div id="tut-card-closing" class="muted" hidden></div>
+        <div class="row"><button id="tut-card-ok">OK</button> <span class="muted" style="font-size:12px">Enter or click to continue</span> <a id="tut-card-skip" href="#" class="muted" style="font-size:12px;margin-left:auto">skip the tour</a></div>
+      </div>
+      <div class="modal" id="modal-talk">
+        <button class="close" data-close>×</button>
+        <div class="tut">
+          <div class="tut-teller" id="talk-who-wrap">
+            <canvas id="talk-portrait" width="144" height="144"></canvas>
+            <div id="talk-who" class="muted"></div>
+          </div>
+          <div class="tut-main">
+            <h2 id="talk-title"></h2>
+            <div id="talk-body"></div>
+            <div id="talk-extra"></div>
+            <div id="talk-choices" class="choices"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal" id="modal-treasury">
+        <button class="close" data-close>×</button>
+        <div id="treasury-body"></div>
+      </div>
+      <div class="modal" id="modal-ledger" style="width: min(760px, 94vw)">
+        <button class="close" data-close>×</button>
+        <div id="ledger-body"></div>
+      </div>
+      <div class="modal" id="modal-door">
+        <button class="close" data-close>×</button>
+        <h2>The Town Hall door</h2>
+        <div id="door-body"></div>
+      </div>
+      <div class="modal" id="modal-receipt">
+        <button class="close" data-close>×</button>
+        <h2>Edmund reads the receipt</h2>
+        <div id="receipt-body"></div>
+      </div>
+      <div class="modal" id="modal-requests">
+        <button class="close" data-close>×</button>
+        <h2>Request board</h2>
+        <p class="muted">What would you like Hilbert Hollow to do next? Pin a request, and second the ones you agree with. The people who look after the town read this board. Everyone can see what you pin.</p>
+        <div id="requests-form">
+          <label for="requests-text">Your request</label>
+          <textarea id="requests-text" rows="2" maxlength="200" placeholder="For example: let me see other citizens walking around the square"></textarea>
+          <p style="margin: 6px 0"><button id="requests-post">Pin it to the board</button> <span id="requests-count" class="muted" style="font-size: 12px"></span></p>
+          <p id="requests-status" class="muted" role="status" aria-live="polite"></p>
+        </div>
+        <div id="requests-list"></div>
+      </div>
+      <div class="modal" id="modal-roll">
+        <button class="close" data-close>×</button>
+        <h2>The town roll</h2>
+        <p class="muted">Everyone who has checked in and chosen a name. Star the citizens you know to keep them at the top, and visit a plot to see what its owner has earned.</p>
+        <input id="roll-search" type="search" placeholder="Find a citizen by name" aria-label="Find a citizen by name" maxlength="24" autocomplete="off" />
+        <div id="roll-list" class="roll"></div>
+        <p id="roll-note" class="muted" style="font-size: 12px"></p>
+      </div>
+      <div class="modal" id="modal-plaque">
+        <button class="close" data-close>×</button>
+        <h2>Treasury plaque</h2>
+        <div id="plaque-body"></div>
+      </div>
+
+      <div class="modal" id="modal-plot">
+        <button class="close" data-close>×</button>
+        <h2 id="plot-title">Your plot</h2>
+        <p class="muted" id="plot-blurb">The house is where you live. The yard is what democracy does to it. Pick a home and a yard; both are free to change any time. Everything else out there is earned at the ministries, or bought at the notice board the day after.</p>
+        <div class="tabs" role="tablist">
+          <button id="plot-tab-home" class="tab on" role="tab">home and yard</button>
+          <button id="plot-tab-things" class="tab" role="tab">your things</button>
+        </div>
+        <div id="plot-pane-home">
+          <h3>home</h3>
+          <div id="plot-houses" class="houses"></div>
+          <p class="muted" style="font-size: 12px">To move your house, close this panel and drag the house with your mouse.</p>
+          <h3>yard</h3>
+          <div id="plot-yards" class="yards"></div>
+          <div id="plot-honours" hidden></div>
+        </div>
+        <div id="plot-pane-things" hidden>
+          <p class="muted" id="plot-things-note">Drag anything you have collected around the yard. Put things away here when the lawn gets crowded; nothing is ever lost.</p>
+          <div id="plot-things" class="things"></div>
+        </div>
+        <div class="row"><button id="plot-done">Done</button></div>
+      </div>
+      <div class="modal" id="modal-registrar">
+        <button class="close" data-close>×</button>
+        <h2>The registrar</h2>
+        <div class="tabs" role="tablist">
+          <button id="registrar-tab-account" class="tab on" role="tab">account</button>
+          <button id="registrar-tab-look" class="tab" role="tab">look</button>
+        </div>
+        <div id="registrar-account">
+          <p class="muted">Your wallet is a contract that answers to your passkey; this is its address.</p>
+          <dl class="account">
+            <dt>address</dt><dd><span id="acct-address" class="addr"></span><button id="acct-copy" class="copy">copy</button></dd>
+            <dt>name</dt><dd id="acct-name"></dd>
+            <dt>balance</dt><dd id="acct-balance"></dd>
+            <dt>today</dt><dd id="acct-budget"></dd>
+            <dt>your champion</dt><dd id="acct-champion"></dd>
+          </dl>
+          <p class="muted" id="acct-cycle"></p>
+          <div id="acct-office"></div>
+          <p><a id="acct-explorer" href="#" target="_blank">See your wallet on stellar.expert</a></p>
+        </div>
+        <div id="registrar-look" hidden>
+        <p class="muted">Pick how the town will see you, then press Save look. You can come back and change it any time.</p>
+        <div class="registrar">
+          <div class="registrar-main">
+            <canvas id="registrar-preview" width="144" height="144"></canvas>
+            <div class="row"><label for="registrar-name">name</label> <input id="registrar-name" placeholder="optional" maxlength="24" /></div>
+            <div class="row"><button id="registrar-save">Save look</button> <span id="registrar-status" class="muted"></span></div>
+          </div>
+          <div class="registrar-picks">
+            <h3>kind</h3>
+            <div id="registrar-species" class="species"></div>
+            <h3>figure</h3>
+            <div id="registrar-bases" class="bases"></div>
+            <h3 id="registrar-label-skin">skin</h3><div id="registrar-skin" class="swatches"></div>
+            <h3 id="registrar-label-hair">hair</h3><div id="registrar-hair" class="swatches"></div>
+            <h3 id="registrar-label-top">top</h3><div id="registrar-top" class="swatches"></div>
+            <h3 id="registrar-label-bottom">bottom</h3><div id="registrar-bottom" class="swatches"></div>
+            <h3>backdrop</h3><div id="registrar-backdrop" class="swatches"></div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="modal" id="modal-memorial">
+        <button class="close" data-close>×</button>
+        <h2>Founder's Memorial</h2>
+        <div id="memorial-body"></div>
+      </div>
+
+      <div id="toasts"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

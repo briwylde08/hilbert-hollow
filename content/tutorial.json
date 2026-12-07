@@ -1,0 +1,139 @@
+{
+  "_note": "The first-visit tutorial: six pages, each told by the character who narrates its video (Midge 1, Edmund 2–3, Mateo 4 and 6, Tansy 5), then a short tour of the town led by Mateo. \"teller\" names the character: their sprite is app/public/art/tellers/<teller>/south.png and the same four walk the square (table in app/src/tutorial.ts). Copy by Bri, 2026-11-10; facts checked against the official docs (see _sources). Edit freely; the game reads this file.",
+  "_sources": [
+    "https://developers.stellar.org/docs/build/guides/transactions/pooled-accounts-muxed-accounts-memos (CAP-27, Protocol 13, SEP-23; muxed accounts do not exist on the ledger; pooled accounts at exchanges; a contract invocation cannot carry a memo, txSOROBAN_INVALID)",
+    "https://developers.stellar.org/docs/tokens/stellar-asset-contract#sending-to-a-muxed-address (CAP-67, Protocol 23 Whisk: SAC transfer takes a MuxedAddress; the SAC strips the id, moves the balance, and reports the id in the event data {amount, to_muxed_id}; the to topic is the underlying address; the host rejects a muxed address in a data key)",
+    "https://developers.stellar.org/meetings/2026/07/09#cap-84-muxed-contract-addresses (CAP-84: contract id + 64-bit id, its own strkey; CAP-67 covered only G accounts)",
+    "https://developers.stellar.org/meetings/2026/07/16/protocol#cap-84-follow-up-why-muxed-contract-addresses (Jake Urban's product case: omnibus accounts for custodians moving to smart accounts; per-payment ids for ramps; one address string is safer than address plus memo)"
+  ],
+  "panels": [
+    {
+      "id": "history",
+      "teller": "midge",
+      "tellerName": "Midge",
+      "title": "One account, many people",
+      "paragraphs": [
+        "An exchange holds funds for thousands of customers, but it wants one account on the ledger, not thousands. So when a deposit arrives, how does it know whose it is?",
+        "The old answer was a memo: a note on the payment saying \"this is for customer 420.\" If you forgot the memo, your payment arrived with no name on it. People lost funds that way.",
+        "Protocol 13 added a better answer. Take the account's G address, attach a number, and write the pair as one address starting with M. That is a muxed address. Pay it and the funds go to the ordinary G account, with the number recorded on the payment. An M address isn't a separate account on the ledger. Only the underlying G account holds the funds.",
+        "One account, many names, and the name is part of the address, so nobody can forget it."
+      ],
+      "do": "Open your character panel from the top bar. Your own address starts with C. Hold that thought."
+    },
+    {
+      "id": "bell",
+      "teller": "edmund",
+      "tellerName": "Edmund",
+      "title": "Why smart wallets needed something new",
+      "paragraphs": [
+        "In Hilbert Hollow, your wallet isn't a regular G account. It's a smart contract, controlled by your passkey, and its address starts with C.",
+        "That introduces a problem. When your smart wallet sends a payment, it calls Stellar's token contract to make the transfer. And transactions using your smart wallet's contract authorization can't include memos. The network won't allow it.",
+        "M addresses already solved the missing-memo problem for G accounts by making the customer number part of the address itself. But M addresses only work with G accounts.",
+        "What about contracts? Your wallet and the Town Hall both have C addresses, and there was no equivalent way to attach a number to those.",
+        "<b>That was the missing piece.</b>"
+      ],
+      "do": "Keep going. The fix came in two steps."
+    },
+    {
+      "id": "two-steps",
+      "teller": "edmund",
+      "tellerName": "Edmund",
+      "title": "The fix came in two steps",
+      "paragraphs": [
+        "Step one was Protocol 23, called Whisk, in September 2025. Stellar's built-in token contract learned to accept M addresses. That meant a smart wallet could pay an exchange's G account and include the customer number in the address.",
+        "Step two comes with Protocol 30, called Bell. Now contracts can have muxed addresses too. Take a contract's C address, attach a number, and the result is a W address.",
+        "When you send a Stellar asset to a W address, two things happen:",
+        "• The testnet XLM goes into the underlying contract's balance.",
+        "• And the number is recorded alongside the amount in the payment event. It doesn't create a separate balance.",
+        "And that's it. The receiving contract doesn't run any code, and the number doesn't tell it what to do. It's a label, not an instruction."
+      ],
+      "do": "Walk into any ministry and read the small plate under a politician's name. That is their W. The Town Hall's address is inside it."
+    },
+    {
+      "id": "lesson",
+      "teller": "mateo",
+      "tellerName": "Mateo",
+      "title": "How it works in Hilbert Hollow",
+      "paragraphs": [
+        "All nine politicians share one Town Hall contract and one balance. Each politician has their own W address, which is really just the Town Hall's contract address paired with a unique number.",
+        "But here's where things get interesting. Sending testnet XLM to a politician and donating to their campaign aren't quite the same thing.",
+        "Send testnet XLM directly to their W address, and it arrives at the Town Hall. Stellar records which politician's number you used, but the Town Hall doesn't run any code or record a donation. The testnet XLM arrives, and that's it.",
+        "Donate at their lectern, and something different happens. You're calling the Town Hall's donate function, which checks the rules, transfers your funds, and records your support for that politician. These are the donations that count toward the election.",
+        "Same contract. Same balance. But only one of those actions counts as a donation."
+      ],
+      "do": "Give someone 1 testnet XLM at their lectern, then find your payment at the Office of Receipts in the Town Hall."
+    },
+    {
+      "id": "uses",
+      "teller": "tansy",
+      "tellerName": "Tansy",
+      "title": "What contract muxed accounts are for",
+      "paragraphs": [
+        "<b>Exchanges and custodians.</b> One contract holds funds for thousands of customers. Each customer gets a unique W address, and the business uses the number to keep track of whose funds are whose.",
+        "<b>On-ramps and off-ramps.</b> When someone buys or sells assets, the service needs to match incoming payments to the right order. A W address includes the order number, so there's no separate memo to remember or forget."
+      ],
+      "do": "One more."
+    },
+    {
+      "id": "and-us",
+      "teller": "mateo",
+      "tellerName": "Mateo",
+      "tellers": [
+        "midge",
+        "edmund",
+        "mateo",
+        "tansy"
+      ],
+      "tellersName": "Midge, Edmund, Mateo and Tansy",
+      "title": "Now it's your turn",
+      "paragraphs": [
+        "You've learned how one contract can have many addresses. Now it's time to see it for yourself.",
+        "Explore the three ministries and meet the nine politicians, each with their own W address. Then visit the Town Hall and find the Treasury at the back. Behind all nine addresses, you'll find just one contract.",
+        "And you don't have to be just a spectator. Run for office, get a W address of your own, and start collecting campaign donations. At the end of the week, the Town Hall sends whatever you've collected in your campaign chest straight to your wallet.",
+        "<b>Welcome to Hilbert Hollow.</b>"
+      ],
+      "do": "Now let me show you around."
+    }
+  ],
+  "tour": [
+    {
+      "id": "square",
+      "target": "statue",
+      "prompt": "Follow Mateo to the square",
+      "line": "This is the square. Hilbert's up there with his pumpkin. Three ministries round the edge, the Town Hall at the top, and everything you give goes through that one building."
+    },
+    {
+      "id": "lectern",
+      "target": "ministry",
+      "prompt": "Follow Mateo to a ministry, then go in and walk up to a lectern",
+      "line": "In you go; I'll wait here. Under each name is a small plate with their W address: the Town Hall's address with their number on the end. Nine politicians, nine addresses."
+    },
+    {
+      "id": "treasury",
+      "target": "door",
+      "prompt": "Follow Mateo to the Town Hall, then go in and inspect the Treasury",
+      "line": "Now the Town Hall. The Treasury is at the back: one chest and one balance behind all nine addresses. On your way out, stop at the Office of Receipts, where every payment is written down with the number it was sent to. I'll wait here."
+    },
+    {
+      "id": "receipts",
+      "target": "door",
+      "prompt": "Visit the Office of Receipts in the Town Hall",
+      "line": ""
+    },
+    {
+      "id": "board",
+      "target": "board",
+      "prompt": "Follow Mateo to the notice board",
+      "line": "The notice board. The Town Hall holds the testnet XLM and the Office of Receipts lists the payments; this is where donations are counted. Standings, results and the general election, and its last tab says exactly how the counting is done."
+    },
+    {
+      "id": "plot",
+      "target": "plot",
+      "prompt": "Follow Mateo to the gate of your plot",
+      "line": "Your plot is through there. What you did today will be on the lawn when the day closes. The yard is what democracy does to it. And if you ever want a number of your own, there is an empty lectern in every ministry."
+    }
+  ],
+  "closing": "That's the tour. Any of us will say it again if you ask: press Enter beside Midge, Mateo or Tansy in the square, ask Edmund at his desk in the Town Hall, or open the tutorial from the notice board.",
+  "guideHello": "Mateo here. Stay close and I'll show you round.",
+  "keepUp": "Keep up! It's only a small town."
+}

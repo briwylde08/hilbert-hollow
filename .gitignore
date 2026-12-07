@@ -1,0 +1,17 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+config/local.*
+*.log
+.DS_Store
+.wrangler/
+.dev.vars
+
+# Local only.
+_local/
+docs/DECISIONS.md
+
+# Tutorial and intro videos: kept out of the repo for now (VIDEOS_ON is false in app/src/config.ts).
+app/public/video/

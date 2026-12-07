@@ -1,0 +1,26 @@
+{
+  "name": "@town-hall/worker",
+  "private": true,
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "predev": "mkdir -p ../app/dist",
+    "dev": "wrangler dev --port 8788 --test-scheduled",
+    "deploy": "wrangler deploy",
+    "types": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "db:migrate:local": "wrangler d1 migrations apply town-hall --local",
+    "db:migrate": "wrangler d1 migrations apply town-hall --remote"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.5.0",
+    "@stellar/stellar-sdk": "^16.4.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251101.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.40.0"
+  }
+}

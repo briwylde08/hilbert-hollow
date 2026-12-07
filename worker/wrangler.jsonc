@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hilbert-hollow",
+  // SDF "Ecosystem - Stellar" Cloudflare account.
+  "account_id": "ba55b7ae9acfb3ed152103e3497c0752",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // The town's permanent address. Passkey wallets are tied to it: do not change it once people have played.
+  "routes": [{ "pattern": "hilberthollow.stellar.buzz", "custom_domain": true }],
+  "triggers": { "crons": ["* * * * *"] },
+  // The game itself: the app's built files (npm run build -w app), served from the same address. Anything under /api goes to the register.
+  "assets": { "directory": "../app/dist", "binding": "ASSETS", "run_worker_first": ["/api", "/api/*", "/video/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "hilbert-hollow", "database_id": "d66ce98e-b0d8-4353-9664-9fb301db618c", "preview_database_id": "local-placeholder", "migrations_dir": "migrations" }
+  ],
+  // The turn-keeper: everything sent from the operator account goes one at a time (src/turn.ts).
+  "durable_objects": { "bindings": [{ "name": "OPERATOR_TURN", "class_name": "OperatorTurn" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OperatorTurn"] }],
+  // 30 requests a minute per caller, per kind of request (see `limited` in src/index.ts).
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "3001", "simple": { "limit": 30, "period": 60 } }],
+  // The clock: a cycle is one day, turning over at noon Central (18:00 UTC; the contract counts exact 24-hour days, so 1pm in summer).
+  // Cycle 0 began Friday 2026-11-13, so every seventh cycle closes on a Friday at noon: the general election.
+  // The fast test town, for trying things that wait on a cycle: TOWN_HALL CA523UYE44DYA3OXPODQ2KLWDUNKV2HYZ6XCQHBWKHRJ733YZLVJ3NUO, CYCLE_START 1793816455, CYCLE_LEN 600,
+  // POLICY_EVERY 36, WEEK_EVERY 12 (its register is saved in .wrangler/backup-fast-town-2026-11-16).
+  "vars": {
+    "RPC_URL": "https://soroban-testnet.stellar.org",
+    "NETWORK_PASSPHRASE": "Test SDF Network ; September 2015",
+    "TOWN_HALL": "CBWTXPFLL2EBO6JVONLAPJXXSUZDMLUFTS3IBRUOB2AEQ6HTTKMQ6LS7",
+    "NATIVE_SAC": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "ALLOWED_ORIGINS": "http://localhost:5173,https://hilberthollow.stellar.buzz",
+    "STIPEND_STROOPS": "100000000",
+    "MAX_FEE_STROOPS": "50000000",
+    "MINISTRY_SIZE": "100",
+    "MINISTRIES": "3",
+    "CYCLE_START": "1794592800",
+    "CYCLE_LEN": "86400",
+    "POLICY_EVERY": "1",
+    "WEEK_EVERY": "7",
+    "POLICY_MODEL": "claude-opus-5-5",
+    // Most item sounds made in one UTC day (worker/src/sounds.ts). Needs the ELEVENLABS_API_KEY secret; without it none are made.
+    "SOUND_MAX_PER_DAY": "12",
+    // The one smart-wallet build the town pays to deploy: app/src/config.ts KIT.accountWasmHash. Change both together.
+    "ACCOUNT_WASM_HASH": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+    // The most the town pays in fees for citizens' transactions per day (50 XLM; a donation costs about 0.005).
+    "FEE_BUDGET_STROOPS": "500000000",
+    "STIPEND_MAX_PER_CYCLE": "100",
+    "LOW_BALANCE_STROOPS": "10000000000"
+  }
+}
