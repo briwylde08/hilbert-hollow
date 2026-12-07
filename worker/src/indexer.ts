@@ -8,8 +8,8 @@
  *    front door (budget and lock-in enforced).
  *
  * A transfer with a matching receipt in the same transaction counts for the
- * race. A transfer with an id but no receipt is "coins on the steps": in the
- * pot, not in the race. A transfer with no id at all is "plain".
+ * race. A transfer with an id but no receipt is an uncounted payment: in the
+ * treasury, not in the race. A transfer with no id at all is "plain".
  */
 import { Address, scValToNative, xdr } from "@stellar/stellar-sdk";
 import { type Config, currentCycle, ministryOf } from "./env";

@@ -115,7 +115,7 @@ export class Sponsor {
    * The town pays fees for exactly what the game does, and nothing else:
    *  - deploying the game's own smart-wallet build (a new citizen);
    *  - the Town Hall's `donate`;
-   *  - a citizen's own coins sent to the Town Hall, with or without a number on the address (coins on the steps,
+   *  - a citizen's own coins sent to the Town Hall, with or without a number on the address (uncounted payments,
    *    and the counter for missed prizes).
    * Anything else is refused before it is simulated. Widen this on purpose, here.
    */

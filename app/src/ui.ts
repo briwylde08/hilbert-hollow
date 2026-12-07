@@ -1116,7 +1116,7 @@ async function openReceipt(hash: string, politician: number) {
           <dt>ministry</dt><dd>${d.ministry} <span class="muted">(${MINISTRIES[d.ministry]?.name ?? "?"})</span></dd>
           <dt>amount</dt><dd>${xlm(d.amount)} XLM</dd>
         </dl></div>`
-    : `<div class="card"><h4>The Town Hall's receipt</h4><p class="muted">No <code>donate</code> receipt in this transaction. The coins went in the treasury, tagged, and the race did not move: that is a payment on the steps.</p></div>`;
+    : `<div class="card"><h4>The Town Hall's receipt</h4><p class="muted">No <code>donate</code> receipt in this transaction. The testnet XLM went into the treasury, tagged with the number, but without a receipt it doesn't count as a donation, so the race did not move.</p></div>`;
   const amount = d?.amount ?? t?.amount;
   const number = t?.politician ?? d?.politician ?? politician;
   const name = esc(p?.name ?? "the politician");
@@ -1129,7 +1129,7 @@ async function openReceipt(hash: string, politician: number) {
     <p><b>1. The coins moved.</b> They went into the Town Hall's one balance, tagged with the number <b>${number}</b>. That's ${name}'s number.</p>
     ${ruled}
     <div class="receipt">${transferCard}${donateCard}</div>
-    <p>The notice board only counts payments that have a receipt. If you sent coins straight to ${name}'s W address, step 1 would happen without step 2. The testnet XLM would arrive, but it wouldn't count. The town calls those "coins left on the steps".</p>
+    <p>The notice board only counts payments that have a receipt. If you sent coins straight to ${name}'s W address, step 1 would happen without step 2. The testnet XLM would arrive, but it wouldn't count.</p>
     ${link}`;
 }
 

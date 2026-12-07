@@ -13,7 +13,7 @@ export type Purchase = { cycle: number; ministry: number; politician: number; ha
 /**
  * The prizes this wallet has bought. A payment buys a prize when it is at least a day's stipend, it reached the
  * ledger on the day after that prize's race, and the politician was standing that day. A payment that misses any
- * of these stays in the treasury and buys nothing, like any other coin left on the steps.
+ * of these stays in the treasury and buys nothing, like any other uncounted payment.
  */
 export async function purchases(cfg: Config, db: D1Database, wallet: string): Promise<Purchase[]> {
   const rows = await db
