@@ -57,7 +57,7 @@ const PolicyOut = z.object({
   item_label: z.string().describe("the item as a noun phrase with an article, lowercase, under 50 characters, e.g. 'a flamingo in a top hat'"),
   description: z.string().describe("one sentence: what the item is and why this politician wants it on every lawn"),
   pitch: z.string().describe("the day's pitch, 1 to 3 sentences, in the politician's own voice, promising this item"),
-  sprite_prompt: z.string().describe("a plain visual description of the single object for the pixel artist: shape, colours, materials; no text, no background, no people"),
+  sprite_prompt: z.string().describe("a plain visual description of the single object for the pixel artist: shape, colours, materials; no text, no background, no people, and no names of anyone"),
   sound: z.enum([...(Object.keys(ITEM_SOUNDS) as [ItemSound, ...ItemSound[]]), "none"]).describe("the noise the object makes when someone tries it, or 'none'; most objects are silent"),
   sound_prompt: z.string().describe("only when the object makes a noise: that noise itself in plain words for a sound-effects generator, under 100 characters, e.g. 'a V8 engine revving twice'; otherwise an empty string"),
 });
@@ -79,6 +79,8 @@ export function claude(env: Env): Anthropic | null {
         // Request and response logging off for every call.
         "cf-aig-collect-log": "false",
         "cf-aig-collect-log-payload": "false",
+        // Zero Data Retention: Unified Billing routes the call to a provider endpoint that keeps no prompts or responses.
+        "cf-aig-zdr": "true",
       },
     });
   }
@@ -104,11 +106,11 @@ function systemPrompt(): string {
     "- The pitch is in the politician's voice, 1 to 3 sentences, and names the object.",
     "- Nobody in this town votes. Citizens donate to politicians and back them. Never write 'vote', 'voting', 'voter', 'ballot' or 'poll' in any form; say 'back', 'support' or 'donate' instead.",
     "- Nothing in this town is worth real money. Never mention money, cash, dollars, profit, investment, returns or winnings, and never promise anything of real-world value. Coins here are testnet XLM, worth nothing, and an item is a picture for a citizen's yard.",
-    "- sprite_prompt describes only the object, in plain visual terms, for a 32 by 32 pixel top-down sprite: shape, main colours, materials. No letters, numbers, or text on the object. No background. No people.",
+    "- sprite_prompt describes only the object, in plain visual terms, for a 32 by 32 pixel top-down sprite: shape, main colours, materials. No letters, numbers, or text on the object. No background. No people. Never put any name in it, not the politician's, a rival's or anyone else's: it goes to an outside image tool.",
     "- item_label: lowercase noun phrase starting with 'a', 'an', or 'the', under 50 characters.",
     "- item_key: 3 to 40 characters, snake_case.",
     `- sound: only when your description or pitch says, or plainly implies, that the object makes a noise, pick the closest of: ${Object.entries(ITEM_SOUNDS).map(([k, v]) => `${k} (${v})`).join("; ")}. Otherwise 'none'. Most objects are silent; do not stretch.`,
-    "- sound_prompt: when, and only when, the object makes a noise, describe that exact noise in plain words (what it is, how it sounds, how many times), with no names, no words spoken and no music. It is made into a two-second clip. Leave it empty for a silent object, and whenever sound is 'none' unless the noise is simply not on the list.",
+    "- sound_prompt: when, and only when, the object makes a noise, describe that exact noise in plain words (what it is, how it sounds, how many times), with no names of anyone (it goes to an outside sound tool), no words spoken and no music. It is made into a two-second clip. Leave it empty for a silent object, and whenever sound is 'none' unless the noise is simply not on the list.",
   ].join("\n");
 }
 
@@ -148,6 +150,29 @@ export function withoutVote(text: string): string {
   return kept || text.replace(/\bvot(e|es|ed|ing)\b/gi, "back").replace(/\b(voters?|ballots?|polls?|polling)\b/gi, "backers");
 }
 
+/**
+ * Prompts for the outside image and sound tools carry no names: a candidate's or rival's name is cut out if the
+ * model wrote it in anyway. Wallets never reach the model, so they cannot reach these prompts either.
+ */
+const TITLE_WORDS = new Set(["the", "and", "of", "mayor", "minister", "candidate", "citizen", "mr", "mrs", "ms", "dr", "sir", "lady", "lord"]);
+export function withoutNames(prompt: string, names: string[]): string {
+  const cut = (text: string, word: string, flags: string) => {
+    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return text.replace(new RegExp(`(^|[^\\p{L}\\p{N}])${esc}(?:['’]s)?(?=$|[^\\p{L}\\p{N}])`, flags), "$1");
+  };
+  let out = prompt;
+  for (const n of names) {
+    const name = n.trim();
+    if (name.length < 2) continue;
+    out = cut(out, name, "giu");
+    // A part of the name used alone, as a proper noun ("Bramble" from "Gus Bramble"); plain words stay.
+    for (const part of name.split(/\s+/)) {
+      if (part.length >= 3 && /^\p{Lu}/u.test(part) && !TITLE_WORDS.has(part.toLowerCase())) out = cut(out, part, "gu");
+    }
+  }
+  return out.replace(/\s+([,.;:!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
+}
+
 /** Model-written text is shown to every visitor: it never carries angle brackets, whatever the platform it was written from asked for. */
 export const plainText = (s: string) => s.replace(/[<>]/g, "");
 
@@ -162,6 +187,7 @@ export async function writePolicy(client: Anthropic, model: string, p: Profile, 
   if (res.stop_reason === "refusal") throw new Error(`model declined: ${res.stop_details?.explanation ?? "no reason given"}`);
   const out = res.parsed_output;
   if (!out) throw new Error(`model returned no policy (stop_reason ${res.stop_reason})`);
+  const names = [p.name, ...p.opposes.map((o) => content.politicians.find((q) => q.id === o.id)?.name ?? "")];
   const key = out.item_key.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 40);
   if (key.length < 3) throw new Error("item_key too short");
   if (attempt === 0 && saysVote(out.item_label, out.description, out.pitch)) return writePolicy(client, model, p, recent, epoch, 1); // one more go before trimming
@@ -170,9 +196,9 @@ export async function writePolicy(client: Anthropic, model: string, p: Profile, 
     item_label: plainText(out.item_label.trim()).slice(0, 60),
     description: plainText(withoutVote(out.description.trim())).slice(0, 300),
     pitch: plainText(withoutVote(out.pitch.trim())).slice(0, 400),
-    sprite_prompt: out.sprite_prompt.trim().slice(0, 300),
+    sprite_prompt: withoutNames(out.sprite_prompt, names).slice(0, 300),
     sound: isItemSound(out.sound) ? out.sound : null,
-    sound_prompt: plainText(out.sound_prompt.trim()).slice(0, 140) || null,
+    sound_prompt: plainText(withoutNames(out.sound_prompt, names)).slice(0, 140) || null,
   };
 }
 
@@ -447,7 +473,7 @@ export async function moderate(env: Env, kind: "name" | "platform" | "request", 
 const LandmarkOut = z.object({
   label: z.string().describe("the landmark's name, Title Case, under 50 characters, e.g. 'The Bench of Fewer Geese'"),
   description: z.string().describe("one or two sentences describing it, in the town's gentle voice"),
-  sprite_prompt: z.string().describe("a plain visual description of the single landmark for a 96 by 96 pixel top-down sprite: shape, colours, materials; no text, no background, no people"),
+  sprite_prompt: z.string().describe("a plain visual description of the single landmark for a 96 by 96 pixel top-down sprite: shape, colours, materials; no text, no background, no people, and no names of anyone"),
 });
 export type LandmarkOut = z.infer<typeof LandmarkOut>;
 
@@ -472,5 +498,5 @@ export async function writeLandmark(env: Env, p: Profile, earlier: string[] = []
   });
   if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("the model would not write a landmark for that platform");
   if (attempt === 0 && saysVote(res.parsed_output.label, res.parsed_output.description)) return writeLandmark(env, p, earlier, 1);
-  return { label: plainText(res.parsed_output.label.trim()).slice(0, 60), description: plainText(withoutVote(res.parsed_output.description.trim())).slice(0, 300), sprite_prompt: res.parsed_output.sprite_prompt.trim().slice(0, 300) };
+  return { label: plainText(res.parsed_output.label.trim()).slice(0, 60), description: plainText(withoutVote(res.parsed_output.description.trim())).slice(0, 300), sprite_prompt: withoutNames(res.parsed_output.sprite_prompt, [p.name]).slice(0, 300) };
 }

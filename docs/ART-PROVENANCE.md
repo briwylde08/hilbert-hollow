@@ -239,6 +239,8 @@ Tool: ElevenLabs Creative flow "Hilbert Hollow sounds" (`iArAZKc32gafKB6psRb3`),
 
 **Music (ElevenLabs Music v2.5) — 2026-11-06, same flow, same licence.** Bri: "I don't hear the ambience! can we do like a music". Two instrumental loops, two takes each (4,500 credits; the four-take default was estimated at ~18,000). The first take of each shipped; the second stays on the flow. Wired as a second loop channel in `audio.ts` beside the ambience, which was also turned up.
 
+**Not under the repo's Apache licence (SDF legal, 2026-12-10).** Eleven Music's terms don't allow making the tracks available for others to reuse, so both loops are carved out in NOTICE and THIRD-PARTY-NOTICES.md. They stay in the game.
+
 | File | Length | Prompt (as sent) | Node | Generation shipped (unused take) |
 |---|---|---|---|---|
 | music-town.mp3 | 90s loop | Cozy instrumental village theme for a pixel-art farm game, gentle and warm, medium-slow tempo. Soft plucked acoustic guitar and music box melody over light marimba and a simple upright bass, a touch of glockenspiel and brushed percussion, with a few twinkling wintry chimes. Playful but relaxed, loops naturally with no big ending. | GXoqpKHqayj7Kl8jb3SJ | 7jnu5ZhtrgDlZFbbk0I4 (590BL5x2Z6kqYztlqqHM unused) |
