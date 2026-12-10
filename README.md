@@ -239,7 +239,7 @@ Because passkeys are tied to a web address, a wallet made at `hilberthollow.stel
 
 Hilbert Hollow is an experimental demonstration that runs on **Stellar Testnet only**. Test XLM has no monetary value, and nothing in the game involves real funds, prizes, or rewards of real value: the items, stickers and landmarks are cosmetic pictures. The software is provided "as is", without warranty of any kind; see the LICENSE and NOTICE files. It has not been audited and is not intended for mainnet or production use.
 
-The hosted game at [hilberthollow.stellar.buzz](https://hilberthollow.stellar.buzz) is operated by the Stellar Development Foundation.
+The hosted game at [hilberthollow.stellar.buzz](https://hilberthollow.stellar.buzz) is operated by the Stellar Development Foundation, under its [terms](https://hilberthollow.stellar.buzz/terms.html) and [privacy notice](https://hilberthollow.stellar.buzz/privacy.html).
 
 ---
 
