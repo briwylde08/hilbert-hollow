@@ -3,6 +3,12 @@ Copyright 2026 Stellar Development Foundation
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+Except: the two music loops (app/public/audio/music-town.mp3 and
+app/public/audio/music-office.mp3) were made with ElevenLabs Music and are not
+licensed under the Apache License or any other licence. They are included
+only so the game can play them and may not be reused. See
+THIRD-PARTY-NOTICES.md.
+
 TESTNET ONLY, PROVIDED AS IS
 
 Hilbert Hollow is an experimental demonstration that runs on Stellar Testnet

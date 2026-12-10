@@ -5,7 +5,7 @@
 import { type Env, config, currentCycle, cycleCloseTime } from "./env";
 import { runIndexer } from "./indexer";
 import { operatorTurn } from "./turn";
-import { policiesForCycle, pollSprites, provenance, runPolicies, spritePng } from "./policies";
+import { moderate, policiesForCycle, pollSprites, provenance, runPolicies, spritePng } from "./policies";
 import { soundClip } from "./sounds";
 
 let lastSpritePoll = 0; // per-isolate throttle for the background sprite poll
@@ -279,7 +279,7 @@ export default {
         }
         if (url.pathname === "/look") {
           await requireWallet(env, req, String(body.wallet ?? ""));
-          return json(await saveLook(env.DB, body), 200, cors);
+          return json(await saveLook(env, env.DB, body), 200, cors);
         }
         if (url.pathname === "/plot") {
           await requireWallet(env, req, String(body.wallet ?? ""));
@@ -560,13 +560,21 @@ export async function savePlot(cfg: ReturnType<typeof config>, db: D1Database, b
   return { success: true, wallet, plot: parsed.plot };
 }
 
-async function saveLook(db: D1Database, body: Record<string, unknown>) {
+export async function saveLook(env: Env, db: D1Database, body: Record<string, unknown>, check: typeof moderate = moderate) {
   const wallet = String(body.wallet ?? "");
   if (!/^C[A-Z2-7]{55}$/.test(wallet)) throw new Error("that is not a wallet address");
   const look = parseLook(body.look);
   if (!look) throw new Error("that look does not parse");
   const name = String(body.name ?? "").trim().slice(0, 24);
   if (/[<>]/.test(name)) throw new Error("a name cannot contain < or >");
+  // The name goes on the public roll, so a new one gets the same check as a candidate's name.
+  if (name) {
+    const had = await db.prepare("SELECT name FROM citizens WHERE wallet = ?").bind(wallet).first<{ name: string | null }>();
+    if (had?.name !== name) {
+      const verdict = await check(env, "name", name);
+      if (!verdict.ok) throw new Error(verdict.reason || "Edmund will not write that name in the register. Try another.");
+    }
+  }
   await db
     .prepare(
       `INSERT INTO citizens (wallet, first_seen, name, look, look_updated) VALUES (?, ?, ?, ?, ?)

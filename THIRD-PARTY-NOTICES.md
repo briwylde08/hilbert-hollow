@@ -25,4 +25,6 @@ None. The game uses the system's own monospace and serif fonts.
 
 Made for this project. Pictures were generated with PixelLab, sound effects and music with ElevenLabs, and the tutorial and intro videos were edited in Adobe Premiere Pro with ElevenLabs narration and Runway animation. The narrators (Midge, Edmund, Mateo and Tansy) and Orren Ash are the author's own characters. Each asset's tool, plan, terms and prompt are recorded in [docs/ART-PROVENANCE.md](docs/ART-PROVENANCE.md).
 
+**Music is not covered by the Apache License.** The two music loops, `app/public/audio/music-town.mp3` and `app/public/audio/music-office.mp3`, were made with ElevenLabs Music, whose terms do not allow the tracks to be made available for others to reuse. They are included only so the game can play them. No licence to copy, modify or redistribute them is granted.
+
 The daily items, candidates' landmarks and item sounds are generated while the game runs (model: Claude; pictures: PixelLab; sounds: ElevenLabs). They are not files in this repository. Each one's prompt, tool and date are stored with it in the game's register; the daily item pictures' records are also served at `/api/provenance`.
