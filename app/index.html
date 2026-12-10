@@ -31,6 +31,7 @@
       .modal details.fold > summary { font-size: 16px; font-weight: bold; cursor: pointer; }
       .modal p { margin: 8px 0; line-height: 1.45; }
       .modal .muted { opacity: 0.7; font-size: 13px; }
+      .modal a { color: #6b4a1c; }
       .modal .err { color: var(--err); }
       .modal .big { font-size: 34px; margin: 6px 0; }
       .modal .inscription { font-family: Georgia, "Times New Roman", serif; font-size: 20px; text-align: center; letter-spacing: 0.04em; margin: 18px 0; color: #4a3418; }
@@ -144,6 +145,8 @@
       table.ledger th { text-align: left; font-weight: normal; opacity: 0.7; padding: 2px 6px; }
       table.ledger tbody tr { cursor: pointer; }
       table.ledger tbody tr:hover, table.ledger tbody tr:focus-visible { background: #e9c46a66; outline: none; }
+      #legal { position: absolute; left: 10px; bottom: 6px; z-index: 4; font-size: 11px; color: #f1e6c8cc; background: #00000066; padding: 3px 8px; border-radius: 6px; }
+      #legal a { color: inherit; }
       #toasts { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
       .toast { background: #1d1a16ee; color: var(--paper); padding: 10px 14px; border-radius: 8px; max-width: 360px; font-size: 13px; opacity: 0; transform: translateY(8px); transition: all 0.3s; border-left: 4px solid var(--brass); }
       .toast.show { opacity: 1; transform: none; }
@@ -175,6 +178,8 @@
         <button id="topbar-signout" title="Forget this wallet on this device">sign out</button>
       </div>
 
+      <div id="legal">Operated by the Stellar Development Foundation · <a href="/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+
       <div id="overlay"></div>
 
       <div class="modal" id="modal-signin">
@@ -185,6 +190,7 @@
           <button id="signin-create">I'm new here</button>
           <button id="signin-connect">I've been here before</button>
         </div>
+        <p class="muted">By checking in, you agree to the <a href="/terms.html" target="_blank" rel="noopener">Hilbert Hollow terms</a>. See the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a> for what the game stores.</p>
         <p class="muted">More than one citizen on this device? <button id="signin-switch" class="copy">Use a different passkey</button></p>
         <p id="signin-status" class="muted"></p>
       </div>

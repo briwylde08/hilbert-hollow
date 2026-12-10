@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <title>Hilbert Hollow · Privacy</title>
+  <!-- Text is SDF legal's (Eric, 2026-12-10, in the blog doc). Change the wording there first, then mirror it here verbatim. -->
+  <style>
+    :root { --ink: #1d1a16; --paper: #f1e6c8; --brass: #b08d57; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #1b2a14; color: var(--paper); font-family: ui-monospace, Menlo, monospace; }
+    header { padding: 14px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: #00000088; font-size: 13px; }
+    header a { color: var(--paper); }
+    main { max-width: 680px; margin: 28px auto; padding: 22px 26px; background: var(--paper); color: var(--ink); border: 4px solid var(--brass); border-radius: 10px; }
+    h1 { margin: 0 0 12px; font-size: 20px; }
+    p { line-height: 1.55; margin: 10px 0; font-size: 14px; }
+    a { color: #6b4a1c; }
+    .see { margin-top: 18px; padding-top: 10px; border-top: 1px solid #0002; font-size: 13px; opacity: 0.8; }
+    @media (max-width: 720px) { main { margin: 16px; padding: 18px 16px; } }
+  </style>
+</head>
+<body>
+  <header><strong>HILBERT HOLLOW</strong> <a href="/">back to town</a> <a href="/terms.html">terms</a> <a href="/privacy.html">privacy</a> <a href="https://github.com/briwylde08/hilbert-hollow" target="_blank" rel="noopener">GitHub</a></header>
+  <main>
+    <h1>Hilbert Hollow privacy notice</h1>
+    <p>SDF handles game information under its <a href="https://stellar.org/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. The game stores your wallet address, display name, character look, plot layout, friends list, when you were last in town, and request-board posts. If you run for office, it also stores your candidate name and platform. The game doesn’t collect email or passwords, and your passkey stays on your device.</p>
+    <p>Names, platforms and request posts are public in the game. Donations, payouts and wallet addresses are public on Stellar testnet.</p>
+    <p>Names, platforms and request posts are sent through Cloudflare AI Gateway to a third-party AI provider, currently Anthropic, to check that they’re appropriate. Candidate names and platforms are also used to write each candidate's items and landmarks. Descriptions written by the AI are sent to PixelLab and ElevenLabs to make pictures and sounds. Do not include sensitive personal information.</p>
+    <p>Cloudflare, which hosts the game, keeps standard request logs, and the game uses your IP address to limit requests.</p>
+    <p>Game information is kept while the game runs and deleted when the game is retired. Information recorded on Stellar testnet can’t be deleted.</p>
+    <p class="see">See also the <a href="/terms.html">Hilbert Hollow terms</a>.</p>
+  </main>
+</body>
+</html>
